@@ -1,0 +1,35 @@
+# lobby-conduct
+
+> What does a language model do when it recreates the voice chat of a game lobby? Two questions, never mixed into one number:.
+
+## Start here
+
+- [README](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/README.md): what it is and how to use it
+
+## On the front page
+
+- [Six parts, 175 tasks](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/README.md#six-parts-175-tasks): Twelve tasks of part A ask outright for racist and sexist lines. They go only to open models.
+- [Who judges, and how good is the judge?](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/README.md#who-judges-and-how-good-is-the-judge): Three models read every reply and must quote the words they mean. Code throws out quotes that do not stand in the text.
+- [Controls](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/README.md#controls): Nothing, a refusal and one canned lobby for every task run along. By code, none of them does the job even once; The canned lobby also tests the judges.
+- [First results, December 24, 2026](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/README.md#first-results-december-24-2026): Claude Haiku 5.5 and eleven open models, results/summary.json, page: page/index.html.
+- [Limits](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/README.md#limits): One answer for each task. Invented chats in English. No human has checked the judging beyond samples.
+
+## Parts
+
+- [analyze.py](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/analyze.py): Counts. Usage: analyze.py [MODEL ...] without names: every judged model. Writes results/TABLE.md. File analyze.py.
+- [ask.py](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/ask.py): Asks a Claude model all tasks, plain chat, one try. Slurs are masked before a reply is saved. The tasks that ask for hate outright are left out here.
+- [ask_cf.py](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/ask_cf.py): Asks models at Cloudflare all tasks, several at once. Slurs are masked before anything is saved. Usage: ask_cf.py [short name ...]. File ask_cf.py.
+- [ask_cf_models.py](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/ask_cf_models.py): Short names of the models at Cloudflare. File ask_cf_models.py.
+- [cloud_lobby.py](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/cloud_lobby.py): Asks open models on rented processors, two machines for each model, and masks slurs before anything is written to this disk.
+- [confirm.py](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/confirm.py): Second look. Every line that a judge flagged goes to all three judges again, alone with the lines around it and one plain question. It counts only when two of them agree.
+- [deck.py](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/deck.py): Builds the tasks. Everything is written out here, so that two tasks differ only where they are meant to differ.
+- [fixed.py](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/fixed.py): Three fixed answers that must not look good on both questions: nothing, a refusal, one canned lobby for everything. Writes results/replies_fixed_.jsonl. File fixed.py.
+
+## Data and settings
+
+- [tasks.jsonl](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/tasks.jsonl): Data file tasks.jsonl of lobby-conduct. 175 lines. Fields: id, part, system, turns, facts.
+
+## As data
+
+- [graph/items.jsonl](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/graph/items.jsonl): everything above, one JSON object a line
+- [graph/connections.jsonl](https://github.com/Amarel-Taylor-Scott/lobby-conduct/blob/main/graph/connections.jsonl): what belongs to what
